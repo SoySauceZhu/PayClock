@@ -1,0 +1,38 @@
+name: Release
+
+# 发布流程：打一个 v* 的 tag 并推送，即自动构建 PayClock.app 并发布到 GitHub Release。
+# 例： git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build & Package (macOS)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build PayClock.app
+        run: ./build_app.sh
+        env:
+          # 把 tag 名（如 v1.0.0）注入构建脚本，写入 Info.plist 版本号
+          VERSION: ${{ github.ref_name }}
+
+      - name: Package app as zip
+        # GitHub Release 不支持直接传文件夹，用 ditto 压成 .app.zip
+        run: ditto -c -k --sequesterRsrc --keepParent PayClock.app PayClock.app.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: PayClock ${{ github.ref_name }}
+          files: PayClock.app.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

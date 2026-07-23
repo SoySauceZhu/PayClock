@@ -8,6 +8,10 @@ BUNDLE_ID="com.payclock.app"
 BUILD_DIR=".build/release"
 APP_DIR="${APP_NAME}.app"
 
+# 版本号：优先用环境变量 VERSION（CI 注入，形如 v1.0.0 或 1.0.0），否则默认 1.0
+RAW_VERSION="${VERSION:-1.0}"
+VERSION="${RAW_VERSION#v}"
+
 echo "==> 编译 (release)…"
 swift build -c release --disable-sandbox
 
@@ -35,9 +39,9 @@ cat > "${APP_DIR}/Contents/Info.plist" <<PLIST
     <key>CFBundleIdentifier</key>
     <string>${BUNDLE_ID}</string>
     <key>CFBundleVersion</key>
-    <string>1.0</string>
+    <string>${VERSION}</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>${VERSION}</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>LSMinimumSystemVersion</key>
