@@ -2,7 +2,11 @@
 
 一个常驻 macOS 菜单栏的小工具，实时显示你「今天上班到现在挣了多少钱」。
 
-![menubar](https://img.shields.io/badge/macOS-13%2B-blue) ![swift](https://img.shields.io/badge/Swift-AppKit-orange)
+![menubar](https://img.shields.io/badge/macOS-13%2B-blue) ![swift](https://img.shields.io/badge/Swift-AppKit-orange) ![license](https://img.shields.io/badge/license-MIT-green)
+
+## 许可证
+
+本项目基于 **MIT License** 开源。你可以自由查看、修改、分发、商用，只需保留原始版权声明与许可证文件。软件按「原样」提供，作者不对任何使用后果承担责任。详见仓库根目录的 [`LICENSE`](./LICENSE) 文件。
 
 ## 功能
 
