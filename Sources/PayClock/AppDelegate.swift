@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var timer: Timer?
     private var settingsWindow: NSWindow?
+    private var setupWindow: NSWindow?
     private let popover = NSPopover()
 
     private let settings = Settings.shared
@@ -45,9 +46,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         refresh()
         restartTimer()
 
-        // 首次运行打开设置
+        // 首次运行打开设置引导向导
         if !settings.configured {
-            openSettings()
+            openSetup()
         }
 
         // 监听设置变更（跨进程/窗口）
@@ -299,6 +300,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    // MARK: - 首次设置引导向导
+    private func openSetup() {
+        if setupWindow == nil {
+            let hosting = NSHostingController(rootView: SetupView(onFinish: { [weak self] in
+                self?.setupWindow?.close()
+                self?.setupWindow = nil
+            }))
+            let window = NSWindow(contentViewController: hosting)
+            window.title = "PayClock 设置引导"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            setupWindow = window
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        setupWindow?.makeKeyAndOrderFront(nil)
     }
 
     // MARK: - 开机自启
