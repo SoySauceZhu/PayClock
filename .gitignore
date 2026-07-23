@@ -1,0 +1,11 @@
+# 构建产物（可由 ./build_app.sh 重新生成）
+.build/
+PayClock.app/
+*.app/
+
+# macOS 元数据
+.DS_Store
+
+# 编辑器
+.idea/
+*.swp
