@@ -93,26 +93,37 @@ struct SetupView: View {
                     .font(.system(size: 38))
                     .foregroundStyle(.yellow, .orange)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("欢迎使用 PayClock").font(.title2.bold())
-                    Text("常驻菜单栏，实时显示你今天挣了多少钱").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Welcome to PayClock").font(.title2.bold())
+                    Text("A menu-bar app that shows how much you've earned so far today.")
+                        .font(.subheadline).foregroundStyle(.secondary)
                 }
             }
 
-            Text("接下来用 3 步完成配置，即可开始。整个过程不到 1 分钟。")
+            Text("Complete the setup in 3 quick steps (under a minute), then you're ready to go.")
                 .font(.callout)
 
-            // macOS 安全提示卡片
-            VStack(alignment: .leading, spacing: 8) {
-                Label("首次打开提示「无法验证开发者 / 不安全」？", systemImage: "exclamationmark.shield")
+            // macOS Gatekeeper notice
+            VStack(alignment: .leading, spacing: 10) {
+                Label("macOS may block PayClock on first launch", systemImage: "exclamationmark.shield")
                     .font(.headline)
-                Text("这是正常现象——本 App 是个人开发、未购买苹果开发者签名（$99/年）和公证，所以 macOS 会拦截。两种解法：")
+
+                Text("Because the app is distributed without an Apple Developer ID signature and notarization, Gatekeeper will flag it as unverified. Resolve it with either method below:")
                     .font(.callout)
                     .fixedSize(horizontal: false, vertical: true)
 
+                // Method 1
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("方法一（推荐）：打开「系统设置 → 隐私与安全性」，滚动到底部，在 PayClock 下方点「仍要打开」，再点一次确认即可。")
+                    Text("Option 1 — System Settings (recommended)")
+                        .font(.callout.weight(.semibold))
+                    Text("Open System Settings → Privacy & Security, scroll to the bottom, and click \"Open Anyway\" next to PayClock, then confirm.")
                         .font(.callout)
-                    Text("方法二（终端）：打开「终端」粘贴下面命令回车，解除隔离后再双击打开。")
+                }
+
+                // Method 2
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Option 2 — Terminal")
+                        .font(.callout.weight(.semibold))
+                    Text("Open Terminal and run the command below to remove the quarantine flag, then double-click the app.")
                         .font(.callout)
                 }
 
@@ -123,7 +134,7 @@ struct SetupView: View {
                         .padding(6)
                         .background(Color(NSColor.textBackgroundColor))
                         .cornerRadius(6)
-                    Button(copied ? "已复制" : "复制命令") {
+                    Button(copied ? "Copied" : "Copy command") {
                         copyQuarantineCommand()
                     }
                     .disabled(copied)
